@@ -1,31 +1,63 @@
-<h1 align="left">:nerd_face: Nesh Hari</h1>
-<h3 align="left">About Me</h3>
-<p align="left">I'm a Linux aficionado and the creator of XMonad Starter Kit. I love tinkering with Linux systems, crafting productivity-enhancing desktop environments, and scripting tasks for automation. My heart beats for open-source software, and I'm a firm believer in the transformative power of community-driven development. </p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mocha.svg">
+  <img width="100%" src="assets/latte.svg" alt="Nesh Hari · Software engineer · Singapore">
+</picture>
 
-[![XMonad Starter Kit](https://img.shields.io/badge/XMonad%20Starter%20Kit-2f3437?style=for-the-badge&logo=haskell&logoColor=b4befe)](https://github.com/NeshHari/XMonad)
+**Hi, I’m Nesh.** I design, automate and secure **Linux infrastructure** from scratch, mostly for air-gapped networks where services need to stay up.
 
-<h3 align="left">Job</h3>
-<ul>
-  <li>Software Engineer</li>
-</ul>
+I like the problems that make me stop and ask, “How do we get this working with what we’ve got?”
 
+I’ve spent over three years as a software engineer on mission-critical systems. I led a team for about 18 months, then advised the same project as an internal consultant.
 
-<h3 align="left">Education</h3>
-<ul>
-  <li>Bachelor of Information Technology
-    <ul>
-      <li>Cybersecurity &amp; Forensics and Computer Science (Double Major)</li>
-    </ul>
-  </li>
-  <li>1st Place University Scholarship Winner</li>
-  <li>Dean's List IT Diploma (1st Year Equivalent)</li>
-  <li>Full Stack Web Developer Certification from Le Wagon</li>
-</ul>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credentials-mocha.svg"><img src="assets/credentials-latte.svg" alt="Certifications"></picture></h2>
 
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/certs-mocha-mobile.svg">
+  <source media="(max-width: 700px)" srcset="assets/certs-latte-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/certs-mocha.svg">
+  <img width="100%" src="assets/certs-latte.svg" alt="Red Hat Certified Engineer (RHCE) in Ansible, perfect score of 300/300. Red Hat Certified System Administrator (RHCSA), perfect score of 300/300. Check Point Certified Security Administrator (CCSA) R81.">
+</picture>
 
-<h3 align="left">Languages, Tools, & Frameworks</h3>
-<p align="left"> <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="bash" width="30" height="30"/> </a> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="30" height="30"/> </a> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="30" height="30"/> </a> <a href="https://www.chartjs.org" target="_blank" rel="noreferrer"> <img src="https://www.chartjs.org/media/logo-title.svg" alt="chartjs" width="30" height="30"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="30" height="30"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="30" height="30"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="30" height="30"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="30" height="30"/> </a> <a href="https://www.haskell.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Haskell-Logo.svg" alt="haskell" width="30" height="30"/> </a> <a href="https://heroku.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/heroku/heroku-icon.svg" alt="heroku" width="30" height="30"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="30" height="30"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="30" height="30"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="30" height="30"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="30" height="30"/> </a> <a href="https://www.mathworks.com/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" alt="matlab" width="30" height="30"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="30" height="30"/> </a> <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="30" height="30"/> </a> <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="30" height="30"/> </a> <a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="30" height="30"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="30" height="30"/> </a> <a href="https://pytorch.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/pytorch/pytorch-icon.svg" alt="pytorch" width="30" height="30"/> </a> <a href="https://rubyonrails.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rails/rails-original-wordmark.svg" alt="rails" width="30" height="30"/> </a> <a href="https://www.ruby-lang.org/en/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/ruby/ruby-original.svg" alt="ruby" width="30" height="30"/> </a> <a href="https://sass-lang.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="sass" width="30" height="30"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="30" height="30"/> </a> <a href="https://seaborn.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="seaborn" width="30" height="30"/> </a> <a href="https://www.tensorflow.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" alt="tensorflow" width="30" height="30"/> </a> <a href="https://www.adobe.com/products/xd.html" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/adobe-xd.svg" alt="xd" width="30" height="30"/> </a> </p>
+<h2><a href="https://github.com/NeshHari/highly-available-kubernetes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cluster-mocha.svg"><img src="assets/cluster-latte.svg" alt="Kubernetes failover"></picture></a></h2>
 
-<h3 align="left">Statistics</h3>
-<p align="left"><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=neshhari&show_icons=true&theme=dark&locale=en&layout=compact" alt="neshhari" /></p>
-<p align="left"><img src="https://github-readme-stats.vercel.app/api?username=neshhari&show_icons=true&theme=dark&locale=en" alt="neshhari" /></p>
+I built a Keycloak login service on eight RHEL 10 virtual machines with K3s (Kubernetes), Ansible and Bash. While six clients kept making requests, I switched off one machine at a time.
+
+**No confirmed login or write was lost in those tests.** When I switched off the PostgreSQL primary, new logins paused until another copy took over.
+
+[Switch off a server in the 3D model](https://neshhari.github.io/highly-available-kubernetes/) · [See the test results](https://neshhari.github.io/highly-available-kubernetes/failures/) · [Read the code](https://github.com/NeshHari/highly-available-kubernetes)
+
+To install the cluster offline, I wrote [airgap-bundle](https://github.com/NeshHari/airgap-bundle). It packs files, container images and Git repositories into one signed archive and verifies it before unpacking.
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-mocha.svg"><img src="assets/work-latte.svg" alt="At work"></picture></h2>
+
+<p>
+  <img src="assets/rhel.svg" alt="RHEL">
+  <img src="assets/ansible.svg" alt="Ansible">
+  <img src="assets/bash.svg" alt="Bash">
+  <img src="assets/openshift.svg" alt="OpenShift">
+  <img src="assets/kubernetes.svg" alt="Kubernetes">
+  <img src="assets/docker.svg" alt="Docker">
+  <img src="assets/python.svg" alt="Python">
+</p>
+
+I design and test highly available platforms, automate builds with Ansible and Bash, and harden systems. I’ve also represented several projects in security audits.
+
+One challenge I enjoyed was writing a watermarking tool that had to work across several Windows versions, including a legacy release. I had six months and an old version of Python. **I delivered it in two weeks**, working solo without AI assistance.
+
+<details>
+<summary>More of my toolkit, past and present</summary>
+
+- **Platforms and networking** · Argo CD, Cisco, Windows, PostgreSQL, MongoDB, MySQL
+- **Desktop and editors** · Haskell, Lua, Neovim, Arch Linux
+- **Languages and web** · C, C++, Java, JavaScript, Ruby on Rails, HTML, CSS, Sass, Bootstrap
+- **Data and design** · MATLAB, pandas, PyTorch, TensorFlow, Figma
+
+</details>
+
+<h2><a href="https://github.com/NeshHari/XMonad"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/desktop-mocha.svg"><img src="assets/desktop-latte.svg" alt="My XMonad desktop"></picture></a></h2>
+
+I enjoy building Linux desktops as much as servers. Here’s the X11 version of my [XMonad Starter Kit](https://github.com/NeshHari/XMonad) for Arch Linux. I configured XMonad in Haskell and paired it with Eww, Neovim and Kitty. [229 stars](https://github.com/NeshHari/XMonad/stargazers)
+
+<p align="center">
+  <a href="assets/xmonad.png"><img src="assets/xmonad.png" width="460" alt="Two views of the X11 desktop in Catppuccin Mocha showing tiled terminals, notifications, a music player and a file manager"></a>
+</p>
