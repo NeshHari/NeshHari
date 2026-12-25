@@ -1,13 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/mocha.svg">
-  <img width="100%" src="assets/latte.svg" alt="Nesh Hari · Software engineer · Singapore">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img width="100%" src="assets/banner-light.png" alt="Linux, from the server room to the desktop.">
 </picture>
 
-**Hi, I’m Nesh.** I design, automate and secure **Linux infrastructure** from scratch, mostly for air-gapped networks where services need to stay up.
+**Hi, I’m Nesh.** I design, automate and secure **Linux infrastructure** from scratch, mostly for air-gapped networks where services need to stay up. I like the problems that make me stop and ask, “How do we get this working with what we’ve got?”
 
-I like the problems that make me stop and ask, “How do we get this working with what we’ve got?”
+I’ve spent over three years as a software engineer on mission-critical systems. I led a team for nearly a year and a half, then advised the same project as an internal consultant.
 
-I’ve spent over three years as a software engineer on mission-critical systems. I led a team for about 18 months, then advised the same project as an internal consultant.
+By night I build **Kazahana**, a Wayland desktop for xmonad, niri and Hyprland with its own animation engine. It drew the bird in my picture.
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credentials-mocha.svg"><img src="assets/credentials-latte.svg" alt="Certifications"></picture></h2>
 
@@ -31,18 +31,18 @@ To install the cluster offline, I wrote [airgap-bundle](https://github.com/NeshH
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-mocha.svg"><img src="assets/work-latte.svg" alt="At work"></picture></h2>
 
 <p>
-  <img src="assets/rhel.svg" alt="RHEL">
-  <img src="assets/ansible.svg" alt="Ansible">
-  <img src="assets/bash.svg" alt="Bash">
-  <img src="assets/openshift.svg" alt="OpenShift">
-  <img src="assets/kubernetes.svg" alt="Kubernetes">
-  <img src="assets/docker.svg" alt="Docker">
-  <img src="assets/python.svg" alt="Python">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rhel-mocha.svg"><img src="assets/rhel.svg" alt="RHEL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ansible-mocha.svg"><img src="assets/ansible.svg" alt="Ansible"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/bash-mocha.svg"><img src="assets/bash.svg" alt="Bash"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/openshift-mocha.svg"><img src="assets/openshift.svg" alt="OpenShift"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/kubernetes-mocha.svg"><img src="assets/kubernetes.svg" alt="Kubernetes"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/docker-mocha.svg"><img src="assets/docker.svg" alt="Docker"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/python-mocha.svg"><img src="assets/python.svg" alt="Python"></picture>
 </p>
 
 I design and test highly available platforms, automate builds with Ansible and Bash, and harden systems. I’ve also represented several projects in security audits.
 
-One challenge I enjoyed was writing a watermarking tool that had to work across several Windows versions, including a legacy release. I had six months and an old version of Python. **I delivered it in two weeks**, working solo without AI assistance.
+One challenge I enjoyed was writing a watermarking tool that had to work across several Windows versions, including a legacy release. I had six months and an old version of Python. **I delivered it in two weeks**, working solo.
 
 <details>
 <summary>More of my toolkit, past and present</summary>
@@ -56,8 +56,6 @@ One challenge I enjoyed was writing a watermarking tool that had to work across 
 
 <h2><a href="https://github.com/NeshHari/XMonad"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/desktop-mocha.svg"><img src="assets/desktop-latte.svg" alt="My XMonad desktop"></picture></a></h2>
 
-I enjoy building Linux desktops as much as servers. Here’s the X11 version of my [XMonad Starter Kit](https://github.com/NeshHari/XMonad) for Arch Linux. I configured XMonad in Haskell and paired it with Eww, Neovim and Kitty. [229 stars](https://github.com/NeshHari/XMonad/stargazers)
+I enjoy building Linux desktops as much as servers. Here’s the X11 version of my [XMonad Starter Kit](https://github.com/NeshHari/XMonad) for Arch Linux ([229 stars](https://github.com/NeshHari/XMonad/stargazers)). I configured XMonad in Haskell and paired it with Eww, Neovim and Kitty.
 
-<p align="center">
-  <a href="assets/xmonad.png"><img src="assets/xmonad.png" width="460" alt="Two views of the X11 desktop in Catppuccin Mocha showing tiled terminals, notifications, a music player and a file manager"></a>
-</p>
+<a href="assets/xmonad.png"><img width="100%" src="assets/xmonad-wide.png" alt="The X11 desktop in Catppuccin Mocha, with tiled terminals, a notification panel and bars at the top and bottom"></a>
