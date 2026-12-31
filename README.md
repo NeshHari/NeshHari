@@ -24,7 +24,7 @@ Hi, I'm Nesh. I've spent over three years working on servers in Singapore. I loo
 I led the team from February 2024 to May 2025 and was its only programmer. I deployed to production servers on site and maintained them, added features and integrations, and ran factory and user acceptance tests.
 
 **Air-gapped RHEL and OpenShift platform**<br>
-I built and tested it in a simulated production environment at the office. I automated the installs and hardening in Bash and wrote the runbooks, which others used to install it again from scratch.
+From May 2025, I built and tested it in a simulated production environment at the office. I automated the installs and hardening in Bash and wrote the runbooks, which others used to install it again from scratch.
 
 SQL Server, PostgreSQL, MongoDB and Keycloak were all highly available, and SQL Server used fencing to prevent split-brain. I also set up Active Directory sign-on, DNS and Harbor, and deployed multi-node OpenShift repeatedly.
 
@@ -38,7 +38,7 @@ I patched Windows and Unix servers on monthly and quarterly schedules, hardened 
 | Failover | [How long logins stopped](#kubernetes) when I switched off each machine |
 | Split-brain | [Seven runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) with the main database cut off from the network |
 | Backups | [A deleted database](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#restoring-from-the-backup-machine) restored in 67 to 142 seconds, losing at most the last 27 seconds of changes |
-| Ansible | [The roles](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) that build all eight machines |
+| Ansible | [The roles](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) that build the lab's eight machines |
 | Hardening | 93 to 95% of CIS Level 2 checks passed on each machine, with [reasons for the rules left out](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) |
 | Troubleshooting | [Eleven faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
 | Offline installs | [Signed bundles](#offline), with a full install and upgrade tested after every change |
@@ -57,9 +57,9 @@ This is a Keycloak login service on eight RHEL 10 virtual machines, built with K
 | Active load balancer (HAProxy, Keepalived) | 1.0 to 1.9 s |
 | Server with the main PostgreSQL database (CloudNativePG) | 44 to 64 s |
 
-All eight machines ran on one laptop. With the finished setup, I switched off the main database's server four times and the others once or twice each. Most of the database wait is a replica making sure the old database has stopped before it takes over.
+All eight machines ran on one laptop. With the finished setup, I switched off the main database's server four times and the others once or twice each. Most of the database wait is deliberate, to make sure the old database has stopped before a replica takes over.
 
-In seven other runs I left the main database running and cut its server off from the network. It confirmed nothing after the cut, and no confirmed write was lost. [One of those runs is recorded](https://github.com/NeshHari/highly-available-kubernetes#readme).
+In seven other runs I left the main database running and cut its server off from the network. It confirmed no writes after the cut, and none of the confirmed ones were lost. [One of those runs is recorded](https://github.com/NeshHari/highly-available-kubernetes#readme).
 
 In an earlier test the database came back, but logins stayed down for 16 minutes. Keycloak was still waiting on a connection to the dead server. I set `socketTimeout` to two seconds, and three more runs timed to the same moment recovered in 35 to 39 seconds.
 
