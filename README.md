@@ -46,8 +46,8 @@ That work is private, but the same skills are on show in public:
 | Failover | [Outage times for each failure tested](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md) in the Kubernetes lab |
 | Ansible | [The roles that build all eight machines](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) |
 | Hardening | 93 to 95% of CIS Level 2 checks passed, with [a reason for each rule left out](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) |
-| Troubleshooting | [Ten faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
-| Offline installs | [airgap-bundle](https://github.com/NeshHari/airgap-bundle), which packs an install into one signed file |
+| Troubleshooting | [Eleven faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
+| Offline installs | [airgap-bundle](https://github.com/NeshHari/airgap-bundle), which packs an install into one signed file. [Its test](https://github.com/NeshHari/airgap-bundle/actions/workflows/check.yml) installs and upgrades K3s on a server with no network card after every change |
 
 <h2 id="kubernetes"><a href="https://github.com/NeshHari/highly-available-kubernetes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cluster-mocha.svg"><img src="assets/cluster-latte.svg" alt="Kubernetes failover"></picture></a></h2>
 
