@@ -43,7 +43,7 @@ That work is private, but the same skills are on show in public:
 
 | Skill | Where to check it |
 |---|---|
-| Failover | [Outage times for every machine](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md) in the Kubernetes lab |
+| Failover | [Outage times for each failure tested](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md) in the Kubernetes lab |
 | Ansible | [The roles that build all eight machines](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) |
 | Hardening | 93 to 95% of CIS Level 2 checks passed, with [a reason for each rule left out](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) |
 | Troubleshooting | [Ten faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
@@ -58,7 +58,7 @@ That work is private, but the same skills are on show in public:
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ansible-mocha.svg"><img src="assets/ansible.svg" alt="Ansible"></picture>
 </p>
 
-A Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. Each test stops one machine without warning while six clients keep working. **No confirmed login or write was lost.**
+A Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. Six of the eight have been switched off without warning, one at a time, while six clients kept working. **The final runs lost no confirmed login or write.**
 
 | Machine switched off | Longest gap in new logins |
 |---|---|
@@ -67,9 +67,9 @@ A Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansi
 | The active load balancer | 1.0 s |
 | The server with the main PostgreSQL database | 44 to 59 s |
 
-<sub>These are lab numbers: one run each (two for the database), with all eight machines on one laptop. The database wait is mostly deliberate: a replica waits until it is certain the old database has stopped, so that two never accept writes at once.</sub>
+<sub>These are lab numbers from the final runs: one run each (two for the database), with all eight machines on one laptop. The database wait is mostly deliberate: a replica waits until it is certain the old database has stopped, so that two never accept writes at once.</sub>
 
-One failover went wrong: the database was back, but logins stayed down for 16 minutes. Keycloak was waiting for an answer on a connection to the dead server, and Linux takes a long time to give up on one of those. Setting `socketTimeout` made it give up after two seconds. Three more runs, timed to hit the same moment, recovered in 35 to 39 seconds.
+One earlier failover went wrong: the database was back, but logins stayed down for 16 minutes. Keycloak was waiting for an answer on a connection to the dead server, and Linux takes a long time to give up on one of those. Setting `socketTimeout` made it give up after two seconds. Three more runs, timed to hit the same moment, recovered in 35 to 39 seconds.
 
 [Switch off a server yourself](https://neshhari.github.io/highly-available-kubernetes/) · [Read the code](https://github.com/NeshHari/highly-available-kubernetes)
 
