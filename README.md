@@ -36,7 +36,7 @@ I patched Windows and Unix servers on monthly and quarterly schedules, hardened 
 | Skill | Where to look |
 |---|---|
 | Failover | [How long logins stopped](#kubernetes) when I switched off each machine |
-| Split-brain | [Seven runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) with the main database cut off from the network |
+| Split-brain | [Seven runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) with the PostgreSQL primary cut off from the network |
 | Backups | [A deleted database](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#restoring-from-the-backup-machine) restored in 67 to 142 seconds, losing at most the last 27 seconds of changes |
 | Ansible | [The roles](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) that build the lab's eight machines |
 | Hardening | 93 to 95% of CIS Level 2 checks passed on each machine, with [reasons for the rules left out](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) |
@@ -45,23 +45,25 @@ I patched Windows and Unix servers on monthly and quarterly schedules, hardened 
 
 <h2 id="kubernetes"><a href="https://github.com/NeshHari/highly-available-kubernetes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cluster-mocha.svg"><img src="assets/cluster-latte.svg" alt="Kubernetes failover"></picture></a></h2>
 
-<a href="https://neshhari.github.io/highly-available-kubernetes/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/failover-dark.gif"><img width="100%" src="assets/failover-light.gif" alt="A 3D model of the eight machines. The server with the main database is switched off, logins fail, another copy takes over, and logins return."></picture></a>
+<a href="https://neshhari.github.io/highly-available-kubernetes/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/failover-dark.gif"><img width="100%" src="assets/failover-light.gif" alt="A 3D model of the eight machines. The server with the PostgreSQL primary is switched off, logins fail, a replica takes over, and logins return."></picture></a>
 
-This is a Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. I switched off each machine in turn without warning, while six test clients kept sending requests. The final runs lost no confirmed login or write.
+This is a Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. I switched off each machine in turn without warning, while six test clients kept sending requests. The last 40 test runs lost no confirmed login.
 
-| Machine switched off | Longest gap in new logins |
-|---|---|
-| Backup server | 0.1 s |
-| Directory server (Samba) | 0.1 to 0.2 s |
-| Kubernetes server without the main database | 0.6 s |
-| Active load balancer (HAProxy, Keepalived) | 1.0 to 1.9 s |
-| Server with the main PostgreSQL database (CloudNativePG) | 44 to 64 s |
+These are the longest gaps between two successful logins. "None" means no longer than the usual 0.3 seconds.
 
-All eight machines ran on one laptop. With the finished setup, I switched off the main database's server four times and the others once or twice each. Most of the database wait is deliberate, to make sure the old database has stopped before a replica takes over.
+| Machine switched off | Local accounts | Staff accounts |
+|---|---|---|
+| Backup server | None | None |
+| Directory server (Samba) | None | 1.2 to 2.3 s |
+| Server with a PostgreSQL replica | Up to 0.6 s | Up to 0.7 s |
+| Active load balancer (HAProxy, Keepalived) | 1.0 to 1.9 s | 1.2 to 2.3 s |
+| Server with the PostgreSQL primary (CloudNativePG) | 44 to 64 s | 44 to 66 s |
 
-In seven other runs I left the main database running and cut its server off from the network. It confirmed no writes after the cut, and none of the confirmed ones were lost. [One of those runs is recorded](https://github.com/NeshHari/highly-available-kubernetes#readme).
+All eight machines ran on one laptop. On the finished setup, I switched off the primary's server six times and each other kind of machine one to three times. Most of the long wait is for timeouts. A replica isn't promoted until the old primary's lease has run out, because the old one could still be running.
 
-In an earlier test the database came back, but logins stayed down for 16 minutes. Keycloak was still waiting on a connection to the dead server. I set `socketTimeout` to two seconds, and three more runs timed to the same moment recovered in 35 to 39 seconds.
+In seven other runs I left the primary running and cut its server off from the network. It confirmed no database writes after the cut, and none of the confirmed ones were lost. [One of those runs is recorded](https://github.com/NeshHari/highly-available-kubernetes#readme).
+
+In an earlier test the database came back, but logins stayed down for about 16 minutes. Keycloak was still waiting on a connection to the dead server. I set `socketTimeout` to two seconds, and three more runs timed to the same moment recovered in 35 to 39 seconds.
 
 [3D model of the lab](https://neshhari.github.io/highly-available-kubernetes/) · [Measurements](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md) · [Code](https://github.com/NeshHari/highly-available-kubernetes)
 
@@ -69,7 +71,7 @@ In an earlier test the database came back, but logins stayed down for 16 minutes
 
 airgap-bundle packs files, container images and Git repositories into one signed file, for servers with no internet access. The signature is checked before anything is unpacked. After every change, [GitHub Actions](https://github.com/NeshHari/airgap-bundle/actions/workflows/check.yml) installs and upgrades K3s on a virtual machine with no network card, then checks that altered and outdated bundles are refused.
 
-I used it for the whole lab. [One script](https://neshhari.github.io/highly-available-kubernetes/offline/#a-delivery-from-start-to-finish) installed all eight machines from that file and the RHEL DVD, hardened them, ran three failure tests and updated Keycloak. The first two attempts failed. The third finished on its own in 72 minutes.
+I used it for the whole lab. [One script](https://neshhari.github.io/highly-available-kubernetes/offline/#a-delivery-from-start-to-finish) installed all eight machines from that file and the RHEL DVD, hardened them, ran three failure tests and installed a newer bundle. The first two attempts failed. The third finished on its own in 72 minutes.
 
 [Code](https://github.com/NeshHari/airgap-bundle)
 
