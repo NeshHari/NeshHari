@@ -58,16 +58,19 @@ That work is private, but the same skills are on show in public:
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ansible-mocha.svg"><img src="assets/ansible.svg" alt="Ansible"></picture>
 </p>
 
-A Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. Six of the eight have been switched off without warning, one at a time, while six clients kept working. **The final runs lost no confirmed login or write.**
+A Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. All eight have been switched off without warning, one at a time, while six clients kept working. **The final runs lost no confirmed login or write.**
 
 | Machine switched off | Longest gap in new logins |
 |---|---|
-| A directory server | 0.2 s |
+| The backup server | 0.1 s |
+| Either directory server | 0.1 to 0.2 s |
 | A Kubernetes server without the main database | 0.6 s |
 | The active load balancer | 1.0 s |
 | The server with the main PostgreSQL database | 44 to 59 s |
 
-<sub>These are lab numbers from the final runs: one run each (two for the database), with all eight machines on one laptop. The database wait is mostly deliberate: a replica waits until it is certain the old database has stopped, so that two never accept writes at once.</sub>
+<sub>These are lab numbers from the final runs: one run each (three for the main database), with all eight machines on one laptop. The database wait is mostly deliberate: a replica waits until it is certain the old database has stopped, so that two never accept writes at once.</sub>
+
+In another test, the main database’s server was cut off from the network but left running, which is how two databases can end up accepting different writes. In [three runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network), the old database confirmed nothing after the cut, and it had stopped before a replica took over.
 
 One earlier failover went wrong: the database was back, but logins stayed down for 16 minutes. Keycloak was waiting for an answer on a connection to the dead server, and Linux takes a long time to give up on one of those. Setting `socketTimeout` made it give up after two seconds. Three more runs, timed to hit the same moment, recovered in 35 to 39 seconds.
 
