@@ -65,12 +65,14 @@ A Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansi
 | The backup server | 0.1 s |
 | Either directory server | 0.1 to 0.2 s |
 | A Kubernetes server without the main database | 0.6 s |
-| The active load balancer | 1.0 s |
-| The server with the main PostgreSQL database | 44 to 59 s |
+| The active load balancer | 1.0 to 1.9 s |
+| The server with the main PostgreSQL database | 44 to 64 s |
 
-<sub>These are lab numbers from the final runs: one run each (three for the main database), with all eight machines on one laptop. The database wait is mostly deliberate: a replica waits until it is certain the old database has stopped, so that two never accept writes at once.</sub>
+<sub>These are lab numbers from the final runs: one or two runs of each (four for the main database), with all eight machines on one laptop. The database wait is mostly deliberate: a replica waits until it is certain the old database has stopped, so that two never accept writes at once.</sub>
 
-In another test, the main database’s server was cut off from the network but left running, which is how two databases can end up accepting different writes. In [three runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network), the old database confirmed nothing after the cut, and it had stopped before a replica took over.
+In another test, the main database’s server was cut off from the network but left running, which is how two databases can end up accepting different writes. In [four runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network), the old database confirmed nothing after the cut, and no confirmed write was lost.
+
+The lab also works without internet. [One script](https://neshhari.github.io/highly-available-kubernetes/offline/#a-delivery-from-start-to-finish) installed all eight machines from a signed file and the RHEL DVD, hardened them against CIS Level 2, caused three failures and updated the platform. The third attempt ran to the end unaided, in 72 minutes.
 
 One earlier failover went wrong: the database was back, but logins stayed down for 16 minutes. Keycloak was waiting for an answer on a connection to the dead server, and Linux takes a long time to give up on one of those. Setting `socketTimeout` made it give up after two seconds. Three more runs, timed to hit the same moment, recovered in 35 to 39 seconds.
 
