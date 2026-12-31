@@ -35,8 +35,8 @@
 
 I spent over three years as a software engineer on mission-critical systems, first leading a team and later building an air-gapped platform.
 
-- **Air-gapped RHEL platform:** built highly available SQL Server, PostgreSQL, MongoDB and Keycloak on hardened RHEL, to production standard, with Active Directory single sign-on, DNS and a Harbor registry. SQL Server failover used fencing to prevent split-brain. Automated the installs and hardening in Bash. Deployed multi-node OpenShift repeatedly on a minimal production setup.
-- **Team lead from February 2024:** led the team and was its only programmer. Coded features and integrations, maintained servers on site, and ran factory and user acceptance testing.
+- **Air-gapped RHEL platform:** built and tested in an in-office simulated production environment, with highly available SQL Server, PostgreSQL, MongoDB and Keycloak on hardened RHEL. Set up Active Directory single sign-on, DNS and a Harbor registry, and deployed multi-node OpenShift repeatedly. SQL Server failover used fencing to prevent split-brain. Automated the installs and hardening in Bash.
+- **Team lead from February 2024:** led the team and was its only programmer. Deployed to and maintained production servers on site, coded features and integrations, and ran factory and user acceptance testing.
 - **Across other projects:** hardened Cisco switches and configured networking for four projects. Called in to recover a SAN and an IBM switch on an air-gapped network after others had tried, and did it alone. Wrote a Windows watermarking tool in two weeks, after an earlier attempt had run out of time at six months.
 
 That work is private, but the same skills are on show in public:
