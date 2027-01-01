@@ -98,7 +98,7 @@ I used it for the whole Kubernetes lab. [One script](https://neshhari.github.io/
 
 <p align="center"><a href="https://neshhari.github.io/Kazahana/"><img width="600" src="assets/switch.gif" alt="Kazahana: somebody types “this sentence starts on xmonad”, chooses niri from a menu, the desktop changes, and the sentence goes on in the same editor: “keeps going on niri”"></a></p>
 
-Kazahana is a Linux desktop with 240+ stars, which began in 2022 as my XMonad Starter Kit. It runs xmonad on Wayland, with a compositor written for it in Rust. You can switch to niri or Hyprland without logging out, and your terminals stay open.
+Kazahana is a Linux desktop with 240+ stars, which began in 2022 as my XMonad Starter Kit. It runs xmonad on Wayland, with a compositor written for it in Rust. You can switch to niri or Hyprland without logging out, and the programs in your terminals keep running.
 
 It was tested on eight rented machines with different processors and NVIDIA cards. The X11 version is still on [its own branch](https://github.com/NeshHari/Kazahana/tree/x11).
 
