@@ -35,22 +35,19 @@ I patched Windows and Unix servers on monthly and quarterly schedules, hardened 
 
 | Skill | Where to look |
 |---|---|
-| Failover | [How long logins stopped](#kubernetes) when I switched off each machine |
-| Fencing | [An unresponsive SQL Server primary](#sqlserver) is powered off before another server takes over |
-| Split-brain | [Seven runs](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) with the PostgreSQL primary cut off from the network |
-| Updates | [One server at a time](https://github.com/NeshHari/sql-server-failover#updating-the-servers), and rolled back if the server fails its checks |
-| Monitoring | [Eleven Prometheus alerts](https://github.com/NeshHari/sql-server-failover#alerts), each with instructions for the operator |
-| Backups | [A deleted database](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#restoring-from-the-backup-machine) restored in 67 to 142 seconds, losing at most the last 27 seconds of changes |
-| Ansible | [The roles](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) that build the eight Kubernetes machines |
-| Hardening | CIS Level 2 checks passed: 93 to 95% in the [Kubernetes lab](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) and 98% in the [SQL Server lab](https://github.com/NeshHari/sql-server-failover/blob/main/hardening/exceptions.txt), with reasons for the rules left out |
-| Troubleshooting | [Eleven faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
+| Failover | [How long logins stopped](#kubernetes) when I switched off each Kubernetes machine |
+| Fencing and split-brain | [SQL Server with and without fencing](#sqlserver) · [PostgreSQL primary cut off from the network](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) |
+| Updates and backups | [Rolling updates with rollback](https://github.com/NeshHari/sql-server-failover#updating-the-servers) · [Deleted database restored in 67 to 142 seconds](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#restoring-from-the-backup-machine) |
+| Monitoring and troubleshooting | [Eleven Prometheus alerts](https://github.com/NeshHari/sql-server-failover#alerts) · [Eleven faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
+| Ansible | [Kubernetes roles](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) · [SQL Server playbooks](https://github.com/NeshHari/sql-server-failover/tree/main/ansible) |
+| Hardening | CIS Level 2 checks passed, with exceptions listed: [Kubernetes, 93 to 95%](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) · [SQL Server, 98%](https://github.com/NeshHari/sql-server-failover/blob/main/hardening/exceptions.txt) |
 | Offline installs | [Signed bundles](#offline), with a full install and upgrade tested after every change |
 
 <h2 id="kubernetes"><a href="https://github.com/NeshHari/highly-available-kubernetes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cluster-mocha.svg"><img src="assets/cluster-latte.svg" alt="Kubernetes failover"></picture></a></h2>
 
 <a href="https://neshhari.github.io/highly-available-kubernetes/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/failover-dark.gif"><img width="100%" src="assets/failover-light.gif" alt="A 3D model of the eight machines. The server with the PostgreSQL primary is switched off, logins fail, a replica takes over, and logins return."></picture></a>
 
-This is a Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. I switched off each machine in turn without warning, while six test clients kept sending requests. The last 40 test runs lost no confirmed login.
+This is a Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. I switched off each machine in turn without warning, while six test clients kept sending requests. I recorded 100 test runs as I built and changed the lab, and the last 40 lost no confirmed login.
 
 These are the longest gaps between two successful logins. "None" means no longer than the usual 0.3 seconds.
 
@@ -62,7 +59,7 @@ These are the longest gaps between two successful logins. "None" means no longer
 | Active load balancer (HAProxy, Keepalived) | 1.0 to 1.9 s | 1.2 to 2.3 s |
 | Server with the PostgreSQL primary (CloudNativePG) | 44 to 64 s | 44 to 66 s |
 
-All eight machines ran on one laptop. On the finished setup, I switched off the primary's server six times and each other kind of machine one to three times. Most of the long wait is for timeouts. A replica isn't promoted until the old primary's lease has run out, because the old one could still be running.
+All eight machines ran on one laptop. The table covers the finished setup, where I switched off the primary's server six times and each other kind of machine one to three times. Most of the long wait is for timeouts. A replica isn't promoted until the old primary's lease has run out, because the old one could still be running.
 
 In seven other runs I left the primary running and cut its server off from the network. It confirmed no database writes after the cut, and none of the confirmed ones were lost. [One of those runs is recorded](https://github.com/NeshHari/highly-available-kubernetes#readme).
 
@@ -72,9 +69,9 @@ In an earlier test the database came back, but logins stayed down for about 16 m
 
 <h2 id="sqlserver"><a href="https://github.com/NeshHari/sql-server-failover"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sqlserver-mocha.svg"><img src="assets/sqlserver-latte.svg" alt="SQL Server failover"></picture></a></h2>
 
-Three Rocky Linux servers keep copies of one SQL Server database in an Always On availability group, and Pacemaker decides which one is the primary. If the primary stops responding, Pacemaker cuts its power before another server takes over. This is called fencing, and it keeps two servers from accepting writes at once.
+Three Rocky Linux virtual machines keep copies of one SQL Server database in an Always On availability group, and Pacemaker decides which one is the primary. If the primary stops responding, Pacemaker cuts its power before another server takes over. This is called fencing, and it keeps two servers from accepting writes at once. The servers share one physical machine, so their power controls are simulated.
 
-After every code change, [ten tests run on GitHub](https://github.com/NeshHari/sql-server-failover/actions/workflows/lab.yml) while a client sends orders to the database. Five of them are in the table. The other five lost no confirmed orders.
+After every code change, [ten tests run on GitHub](https://github.com/NeshHari/sql-server-failover/actions/workflows/lab.yml) while a client sends orders to the database. The four rows below cover five of them, and the other five lost no confirmed orders.
 
 | What I did | What happened | Confirmed orders lost |
 |---|---|---|
@@ -83,9 +80,9 @@ After every code change, [ten tests run on GitHub](https://github.com/NeshHari/s
 | Added an update that stops SQL Server from starting | The first server was rolled back, and the other two never got the update | None |
 | Froze the primary with fencing switched off | Two servers were the primary at once | **Some** |
 
-After some failovers, the third server never started replicating from the new primary. Pacemaker had skipped a notification there, because the fenced server was rejoining the cluster at that moment. Each server now waits until it has been up for 90 seconds before it joins. I then repeated the power cut, freeze and disconnection tests ten times each, and all 30 passed.
+After some failovers, the third server never started replicating from the new primary. Pacemaker had skipped a notification there, because the fenced server was rejoining the cluster at that moment. Each server now waits until it has been up for 90 seconds before it joins. I then repeated the power cut, freeze and disconnection tests [ten more times each](https://github.com/NeshHari/sql-server-failover/actions/runs/53003882184) on GitHub, and all 30 passed.
 
-The servers are virtual and share one machine, so their power controls are simulated.
+I left out the failover times because SQL Server's licence requires Microsoft's approval to publish benchmark results.
 
 [Website](https://neshhari.github.io/sql-server-failover/) · [Alerts](https://github.com/NeshHari/sql-server-failover#alerts) · [Code](https://github.com/NeshHari/sql-server-failover)
 
