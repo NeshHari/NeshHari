@@ -69,6 +69,8 @@ In an earlier test the database came back, but logins stayed down for about 16 m
 
 <h2 id="sqlserver"><a href="https://github.com/NeshHari/sql-server-failover"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sqlserver-mocha.svg"><img src="assets/sqlserver-latte.svg" alt="SQL Server failover"></picture></a></h2>
 
+<a href="https://neshhari.github.io/sql-server-failover/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fencing-dark.gif"><img width="100%" src="assets/fencing-light.gif" alt="An animation of the freeze test. The primary, sql3, freezes. Pacemaker cuts its power and waits until it is confirmed off. Then sql2 takes over with every confirmed order, and sql3 starts again as a secondary."></picture></a>
+
 Three Rocky Linux virtual machines keep copies of one SQL Server database in an Always On availability group, and Pacemaker decides which one is the primary. If the primary stops responding, Pacemaker cuts its power before another server takes over. This is called fencing, and it keeps two servers from accepting writes at once. The servers share one physical machine, so their power controls are simulated.
 
 After every code change, [ten tests run on GitHub](https://github.com/NeshHari/sql-server-failover/actions/workflows/lab.yml) while a client sends orders to the database. The four rows below cover five of them, and the other five lost no confirmed orders.
