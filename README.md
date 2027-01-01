@@ -18,18 +18,7 @@ Hi, I'm Nesh. I've spent over three years working on servers in Singapore. I loo
 
 <h2 id="work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-mocha.svg"><img src="assets/work-latte.svg" alt="At work"></picture></h2>
 
-**Software Engineer, May 2023 to September 2026.** The systems are confidential, so none of that code is here.
-
-**Production support**<br>
-I led the team from February 2024 to May 2025 and was its only programmer. I deployed to production servers on site and maintained them, added features and integrations, and ran factory and user acceptance tests.
-
-**Air-gapped RHEL and OpenShift platform**<br>
-From May 2025, I built and tested it in a simulated production environment at the office. I automated the installs and hardening in Bash and wrote the runbooks, which others used to install it again from scratch.
-
-SQL Server, PostgreSQL, MongoDB and Keycloak were all highly available, and SQL Server used fencing to prevent split-brain. I also set up Active Directory sign-on, DNS and Harbor, and deployed multi-node OpenShift repeatedly.
-
-**Patching and networking**<br>
-I patched Windows and Unix servers on monthly and quarterly schedules, hardened Cisco switches and set up networking for four projects. I also recovered a SAN and an IBM switch on an air-gapped network.
+I built a hardened, air-gapped RHEL and multi-node OpenShift platform by myself, and others installed it from scratch with my Bash scripts and runbooks. It ran highly available SQL Server, PostgreSQL, MongoDB and Keycloak in a simulated production environment. Before that, I led a team, deployed safely to live production servers and kept them stable. I hardened Cisco networks for four projects and represented several projects in network security audits. I closed the first audit's minor recommendations, and later audits had no network findings. It's all confidential, so my public labs are below, in Bash and Ansible.
 
 <h2 id="projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects-mocha.svg"><img src="assets/projects-latte.svg" alt="Public projects"></picture></h2>
 
