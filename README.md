@@ -5,7 +5,7 @@
 
 Hi, I'm Nesh. I've spent over three years working on servers in Singapore. I looked after production servers on site, then built and tested an air-gapped RHEL and OpenShift platform in a simulated production environment. In my public labs, I switch servers off to see how long logins stay down and whether any data is lost.
 
-[LinkedIn](https://www.linkedin.com/in/neshhari) · [Work](#work) · [Kubernetes failover](#kubernetes) · [SQL Server failover](#sqlserver) · [Offline installs](#offline) · [Kazahana](#kazahana)
+[LinkedIn](https://www.linkedin.com/in/neshhari) · [Work](#user-content-work) · [Kubernetes failover](#user-content-kubernetes) · [SQL Server failover](#user-content-sqlserver) · [Offline installs](#user-content-offline) · [Kazahana](#user-content-kazahana)
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credentials-mocha.svg"><img src="assets/credentials-latte.svg" alt="Certifications"></picture></h2>
 
@@ -24,19 +24,19 @@ I built a hardened, air-gapped RHEL and multi-node OpenShift platform by myself,
 
 | Skill | Where to look |
 |---|---|
-| Failover | [How long logins stopped](#kubernetes) when I switched off each Kubernetes machine |
-| Fencing and split-brain | [SQL Server with and without fencing](#sqlserver) · [PostgreSQL primary cut off from the network](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) |
+| Failover | [How long logins stopped](#user-content-kubernetes) when I switched off each Kubernetes machine |
+| Fencing and split-brain | [SQL Server with and without fencing](#user-content-sqlserver) · [PostgreSQL primary cut off from the network](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#a-server-cut-off-from-the-network) |
 | Updates and backups | [Rolling updates with rollback](https://github.com/NeshHari/sql-server-failover#updating-the-servers) · [Deleted database restored in 67 to 142 seconds](https://github.com/NeshHari/highly-available-kubernetes/blob/main/tests/measurements.md#restoring-from-the-backup-machine) |
 | Monitoring and troubleshooting | [Eleven Prometheus alerts](https://github.com/NeshHari/sql-server-failover#alerts) · [Eleven faults and their fixes](https://neshhari.github.io/highly-available-kubernetes/lessons/) |
 | Ansible | [Kubernetes roles](https://github.com/NeshHari/highly-available-kubernetes/tree/main/ansible) · [SQL Server playbooks](https://github.com/NeshHari/sql-server-failover/tree/main/ansible) |
 | Hardening | CIS Level 2 checks passed, with exceptions listed: [Kubernetes, 93 to 95%](https://github.com/NeshHari/highly-available-kubernetes/blob/main/hardening/exceptions.txt) · [SQL Server, 98%](https://github.com/NeshHari/sql-server-failover/blob/main/hardening/exceptions.txt) |
-| Offline installs | [Signed bundles](#offline), with a full install and upgrade tested after every change |
+| Offline installs | [Signed bundles](#user-content-offline), with a full install and upgrade tested after every change |
 
 <h2 id="kubernetes"><a href="https://github.com/NeshHari/highly-available-kubernetes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cluster-mocha.svg"><img src="assets/cluster-latte.svg" alt="Kubernetes failover"></picture></a></h2>
 
 <a href="https://neshhari.github.io/highly-available-kubernetes/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/failover-dark.gif"><img width="100%" src="assets/failover-light.gif" alt="A 3D model of the eight machines. The server with the PostgreSQL primary is switched off, logins fail, a replica takes over, and logins return."></picture></a>
 
-This is a Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. I switched off each machine in turn without warning, while six test clients kept sending requests. I recorded 100 test runs as I built and changed the lab, and the last 40 lost no confirmed login.
+This is a Keycloak login service on eight RHEL 10 virtual machines, built with K3s, Ansible and Bash. I switched off each machine in turn without warning, while six test clients kept sending requests. I recorded 100 test runs as I built and changed the lab. In the last 40, login attempts could fail during an outage, but every login that had succeeded still worked at the end.
 
 These are the longest gaps between two successful logins. "None" means no longer than the usual 0.3 seconds.
 
@@ -69,7 +69,7 @@ After every code change, [ten tests run on GitHub](https://github.com/NeshHari/s
 | Cut the primary's power | Pacemaker confirmed that it was off, then another server took over | None |
 | Froze the primary, or disconnected it from the data network | Pacemaker cut its power, then another server took over | None |
 | Added an update that stops SQL Server from starting | The first server was rolled back, and the other two never got the update | None |
-| Froze the primary with fencing switched off | Two servers were the primary at once | **Some** |
+| Froze the primary with fencing switched off | Two servers were the primary at once | **Some**, in 11 of 16 repeats |
 
 After some failovers, the third server never started replicating from the new primary. Pacemaker had skipped a notification there, because the fenced server was rejoining the cluster at that moment. Each server now waits until it has been up for 90 seconds before it joins. I then repeated the power cut, freeze and disconnection tests [ten more times each](https://github.com/NeshHari/sql-server-failover/actions/runs/53003882184) on GitHub, and all 30 passed.
 
@@ -79,9 +79,9 @@ I left out the failover times because SQL Server's licence requires Microsoft's 
 
 <h2 id="offline"><a href="https://github.com/NeshHari/airgap-bundle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/offline-mocha.svg"><img src="assets/offline-latte.svg" alt="Offline installs"></picture></a></h2>
 
-airgap-bundle packs files, container images and Git repositories into one signed file, for servers with no internet access. The signature is checked before anything is unpacked. After every change, [GitHub Actions](https://github.com/NeshHari/airgap-bundle/actions/workflows/check.yml) installs and upgrades K3s on a virtual machine with no network card, then checks that altered and outdated bundles are refused.
+airgap-bundle packs files, container images and Git repositories into one tar file with a separate signature, for servers with no internet access. The signature is checked before anything is unpacked. After every change, [GitHub Actions](https://github.com/NeshHari/airgap-bundle/actions/workflows/check.yml) installs and upgrades K3s on a virtual machine with no network card, then checks that altered and outdated bundles are refused.
 
-I used it for the whole Kubernetes lab. [One script](https://neshhari.github.io/highly-available-kubernetes/offline/#a-delivery-from-start-to-finish) installed all eight machines from that file and the RHEL DVD, hardened them, ran three failure tests and installed a newer bundle. The first two attempts failed. The third finished on its own in 72 minutes.
+I used it for the whole Kubernetes lab. [One script](https://neshhari.github.io/highly-available-kubernetes/offline/#a-delivery-from-start-to-finish) installed all eight machines from one bundle and the RHEL DVD, hardened them, ran three failure tests and installed a newer bundle. The first two attempts failed. The third finished on its own in 72 minutes.
 
 [Code](https://github.com/NeshHari/airgap-bundle)
 
